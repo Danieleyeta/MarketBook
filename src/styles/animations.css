@@ -1,0 +1,338 @@
+/* ============================================================
+   MarketBook — Animations
+   ============================================================ */
+
+/* --- Fade in from below --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+/* Staggered children animation */
+.stagger-children > * {
+  opacity: 0;
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 60ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 120ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 180ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 300ms; }
+.stagger-children > *:nth-child(7) { animation-delay: 360ms; }
+.stagger-children > *:nth-child(8) { animation-delay: 420ms; }
+
+/* --- Recording pulse --- */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 16px rgba(239, 68, 68, 0);
+  }
+}
+
+.animate-pulse {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* --- Mic FAB idle float --- */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* --- Ripple tap feedback --- */
+@keyframes ripple {
+  from {
+    transform: scale(0);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.ripple-effect {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-effect::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ripple-effect:active::before {
+  animation: ripple 0.5s ease-out;
+}
+
+/* --- Shimmer loading --- */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-2) 0%,
+    var(--color-surface-3) 40%,
+    var(--color-surface-2) 60%,
+    var(--color-surface-2) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* --- Skeleton loading shapes --- */
+.skeleton {
+  border-radius: var(--radius-md);
+  min-height: 16px;
+}
+
+.skeleton-line {
+  height: 14px;
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-2);
+}
+
+.skeleton-line:last-child {
+  width: 60%;
+}
+
+.skeleton-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+/* --- Slide in from bottom --- */
+@keyframes slideInFromBottom {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-bottom {
+  animation: slideInFromBottom 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* --- Slide out to bottom --- */
+@keyframes slideOutToBottom {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.animate-slide-out-bottom {
+  animation: slideOutToBottom 0.3s ease-in forwards;
+}
+
+/* --- Fade overlay --- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+.animate-fade-out {
+  animation: fadeOut 0.2s ease-in forwards;
+}
+
+/* --- Scale pop (for badge/counter updates) --- */
+@keyframes scalePop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+.animate-pop {
+  animation: scalePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* --- Recording waveform bars --- */
+@keyframes waveBar1 { 0%, 100% { height: 12px; } 50% { height: 36px; } }
+@keyframes waveBar2 { 0%, 100% { height: 20px; } 50% { height: 48px; } }
+@keyframes waveBar3 { 0%, 100% { height: 16px; } 50% { height: 40px; } }
+@keyframes waveBar4 { 0%, 100% { height: 24px; } 50% { height: 44px; } }
+@keyframes waveBar5 { 0%, 100% { height: 14px; } 50% { height: 32px; } }
+
+.wave-bars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 48px;
+}
+
+.wave-bar {
+  width: 4px;
+  border-radius: 2px;
+  background: var(--color-primary-500);
+  transition: height 0.15s ease;
+}
+
+.wave-bar:nth-child(1) { animation: waveBar1 1.0s ease-in-out infinite; animation-delay: 0ms; }
+.wave-bar:nth-child(2) { animation: waveBar2 1.0s ease-in-out infinite; animation-delay: 100ms; }
+.wave-bar:nth-child(3) { animation: waveBar3 1.0s ease-in-out infinite; animation-delay: 200ms; }
+.wave-bar:nth-child(4) { animation: waveBar4 1.0s ease-in-out infinite; animation-delay: 150ms; }
+.wave-bar:nth-child(5) { animation: waveBar5 1.0s ease-in-out infinite; animation-delay: 50ms; }
+.wave-bar:nth-child(6) { animation: waveBar1 1.0s ease-in-out infinite; animation-delay: 250ms; }
+.wave-bar:nth-child(7) { animation: waveBar3 1.0s ease-in-out infinite; animation-delay: 100ms; }
+.wave-bar:nth-child(8) { animation: waveBar2 1.0s ease-in-out infinite; animation-delay: 300ms; }
+.wave-bar:nth-child(9) { animation: waveBar4 1.0s ease-in-out infinite; animation-delay: 50ms; }
+
+/* --- Typing dots --- */
+@keyframes typingDot {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.typing-dots {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.typing-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-text-secondary);
+  animation: typingDot 1.4s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(1) { animation-delay: 0ms; }
+.typing-dot:nth-child(2) { animation-delay: 200ms; }
+.typing-dot:nth-child(3) { animation-delay: 400ms; }
+
+/* --- Spin (for loading icons) --- */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* --- Banner slide --- */
+@keyframes bannerSlideDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes bannerSlideUp {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+.animate-banner-show {
+  animation: bannerSlideDown 0.3s ease-out forwards;
+}
+
+.animate-banner-hide {
+  animation: bannerSlideUp 0.3s ease-in forwards;
+}
+
+/* --- Confetti for successful entry --- */
+@keyframes confettiDrop {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(60px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* --- Confidence bar fill --- */
+@keyframes fillBar {
+  from { width: 0; }
+}
+
+.animate-fill {
+  animation: fillBar 0.6s ease-out forwards;
+}
+
+/* --- Reduce motion preference --- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

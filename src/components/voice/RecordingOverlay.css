@@ -1,0 +1,81 @@
+/* RecordingOverlay styles */
+.recording-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.recording-overlay__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.recording-overlay__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  padding: var(--space-8);
+  text-align: center;
+}
+
+.recording-overlay__waveform {
+  height: 64px;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.recording-overlay__waveform .wave-bar {
+  width: 6px;
+  border-radius: 3px;
+}
+
+.recording-overlay__duration {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: 2px;
+}
+
+.recording-overlay__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.recording-overlay__text {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-lg);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.recording-overlay__hint {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.recording-overlay__cancel {
+  margin-top: var(--space-4);
+  color: var(--color-text-secondary);
+}
+
+.recording-overlay__cancel:hover {
+  color: var(--color-error);
+}

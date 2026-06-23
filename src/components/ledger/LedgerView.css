@@ -1,0 +1,84 @@
+/* LedgerView styles */
+.ledger-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+  padding-bottom: calc(96px + var(--safe-area-bottom));
+}
+
+.ledger-view__entries {
+  flex: 1;
+  padding: 0 var(--space-4);
+}
+
+/* Date group */
+.ledger-view__group {
+  margin-bottom: var(--space-4);
+}
+
+.ledger-view__date-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  padding: 0 var(--space-1);
+}
+
+.ledger-view__date-header span {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.ledger-view__date-header::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* Empty state */
+.ledger-view__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--space-16) var(--space-8);
+  gap: var(--space-4);
+}
+
+.ledger-view__empty-icon {
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(10, 104, 71, 0.2), rgba(10, 104, 71, 0.05));
+  color: var(--color-primary-400);
+  margin-bottom: var(--space-2);
+}
+
+.ledger-view__empty h3 {
+  font-size: var(--text-xl);
+  color: var(--color-text-primary);
+}
+
+.ledger-view__empty p {
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  max-width: 280px;
+  line-height: 1.6;
+}
+
+/* Loading */
+.ledger-view__loading {
+  padding-top: var(--space-4);
+}

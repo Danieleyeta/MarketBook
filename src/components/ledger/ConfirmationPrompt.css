@@ -1,0 +1,165 @@
+/* ConfirmationPrompt styles */
+.confirmation-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.confirmation-overlay__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.confirmation-sheet {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 480px;
+  background: var(--color-surface-1);
+  border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+  padding: var(--space-4) var(--space-5) calc(var(--space-8) + var(--safe-area-bottom));
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.confirmation-sheet__handle {
+  width: 40px;
+  height: 4px;
+  background: var(--color-surface-raised);
+  border-radius: 2px;
+  margin: 0 auto var(--space-5);
+}
+
+.confirmation-sheet__title {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  margin-bottom: var(--space-4);
+  text-align: center;
+}
+
+/* Preview card */
+.confirmation-sheet__preview {
+  padding: var(--space-4);
+  text-align: center;
+  margin-bottom: var(--space-5);
+  background: var(--color-surface-2);
+}
+
+.confirmation-sheet__preview-type {
+  margin-bottom: var(--space-2);
+}
+
+.confirmation-sheet__type-badge {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.confirmation-sheet__type-badge--credit {
+  background: var(--color-credit-bg);
+  color: var(--color-credit);
+}
+
+.confirmation-sheet__type-badge--debit {
+  background: var(--color-debit-bg);
+  color: var(--color-debit);
+}
+
+.confirmation-sheet__preview-item {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.confirmation-sheet__preview-amount {
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: 800;
+}
+
+/* Action buttons */
+.confirmation-sheet__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Edit mode */
+.confirmation-sheet__edit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.confirmation-sheet__edit-header .confirmation-sheet__title {
+  margin-bottom: 0;
+  text-align: left;
+}
+
+.confirmation-sheet__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.confirmation-sheet__toggle {
+  display: flex;
+  gap: var(--space-2);
+  background: var(--color-surface-2);
+  padding: var(--space-1);
+  border-radius: var(--radius-md);
+}
+
+.confirmation-sheet__toggle-btn {
+  flex: 1;
+  padding: var(--space-2) var(--space-3);
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-size: var(--text-base);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  font-family: var(--font-body);
+}
+
+.confirmation-sheet__toggle-btn--active-credit {
+  background: var(--color-credit-bg);
+  color: var(--color-credit);
+}
+
+.confirmation-sheet__toggle-btn--active-debit {
+  background: var(--color-debit-bg);
+  color: var(--color-debit);
+}
+
+.confirmation-sheet__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.confirmation-sheet__field > span {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.confirmation-sheet__row {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.confirmation-sheet__row > * {
+  flex: 1;
+}
